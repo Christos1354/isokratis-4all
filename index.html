@@ -362,25 +362,5 @@ showSliders(); render(); $('info').innerHTML=scaleInfo();
 <style>#ypografi-csm{margin:0!important;padding:2px 0 0!important;font-size:11px!important;flex:0 0 auto!important}#ypografi-csm a{padding:0 4px!important;font-size:12px!important}</style>
 <script>(function(){function m(){var f=document.getElementById("ypografi-csm"),a=document.querySelector(".app");if(f&&a&&f.parentNode!==a)a.appendChild(f)}document.addEventListener("DOMContentLoaded",m);window.addEventListener("load",m)})();</script>
 <script src="https://cdn.jsdelivr.net/gh/Christos1354/ypografi@main/ypografi.js" defer></script>
-<script>
-/* (20-12-2026) ΚΩΔΙΚΟΣ ΕΙΣΟΔΟΥ, όπως στον Οκτώηχο: την πρώτη φορά σε κάθε συσκευή ζητά τον κωδικό 1354. Μετά ανοίγει κανονικά. */
-(function(){
-  var H=function(t){var h=2166136261;t="iso:"+t;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};
-  var want=H("1354"),ok; try{ ok=localStorage.getItem("iso-pin-ok"); }catch(e){ return; }
-  if(ok===want) return;
-  var d=document.createElement("div"); d.id="pinGate";
-  d.style.cssText="position:fixed;inset:0;z-index:100000;background:#2b1d14;color:#fff7e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;font-family:-apple-system,Arial,sans-serif;text-align:center";
-  d.innerHTML='<div style="font-size:64px">🔒</div><div style="font-size:30px;font-weight:800;color:#e8b84a">Διαστήματα Κλιμάκων</div><div style="font-size:22px">Γράψε τον κωδικό για να ανοίξει</div>'+
-    '<input id="pinIn" type="password" inputmode="numeric" autocomplete="off" style="font-size:40px;width:220px;text-align:center;padding:12px;border-radius:16px;border:3px solid #e8b84a;letter-spacing:8px">'+
-    '<button id="pinGo" type="button" style="font-size:26px;font-weight:800;padding:14px 40px;border-radius:16px;border:3px solid #e8b84a;background:#e8b84a;color:#2b1d14">Άνοιγμα</button><div id="pinMsg" style="font-size:21px;color:#ff9a8a;min-height:26px"></div>';
-  document.body.appendChild(d);
-  var go=function(){ var v=(document.getElementById("pinIn").value||"").trim();
-    if(H(v)===want){ try{ localStorage.setItem("iso-pin-ok",want); }catch(e){} d.remove(); }
-    else{ document.getElementById("pinMsg").textContent="Λάθος κωδικός. Δοκίμασε ξανά."; document.getElementById("pinIn").value=""; } };
-  document.getElementById("pinGo").onclick=go;
-  document.getElementById("pinIn").onkeydown=function(e){ if(e.key==="Enter") go(); };
-  setTimeout(function(){ try{ document.getElementById("pinIn").focus(); }catch(e){} },300);
-})();
-</script>
 </body>
 </html>
