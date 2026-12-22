@@ -10,7 +10,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<!-- Christos S Magides · Έκδοση 29-10-2026 (6) · μετρονόμος με φωτάκι -->
+<!-- Christos S Magides · Έκδοση 21-12-2026 (7) · οι οδηγίες ⓘ χωράνε στην οθόνη · λεπτότερα κουμπιά, διακόπτες με ✓, κουμπί ↺ αρχικών ρυθμίσεων · φθόγγοι χρυσοί με μαύρα γράμματα · διόρθωση για Safari (φθόγγοι πάνω ο ένας στον άλλον) · φθόγγοι στο χρώμα του ήχου, δεσπόζοντες με ◆ · νέα σελίδα «Ισοκράτης» (ίσο με ομαλό γλίστρημα, χορωδία, διπλό ίσο, οκτάβα κάτω) · κωδικός 1354 ξανά -->
+<!-- Προηγούμενη: 29-10-2026 (6) · μετρονόμος με φωτάκι · 20-12-2026 Κανονική Νη 130 -->
 <style>
 :root{
   --bg:#2b1d14; --card:#3b2a1e; --gold:#e8b84a; --lilac:#c9a6ff; --text:#fff7e8; --muted:#e9d8bd;
@@ -57,18 +58,68 @@ input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--gold)}
 .mrow input[type=range]{flex:1}
 .mrow b{color:var(--gold);font-size:16px;min-width:84px;text-align:right}
 /* Παράθυρο κλιμάκων */
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9;padding:16px}
 .sheet.open{display:flex}
-.box{background:var(--card);border:3px solid var(--gold);border-radius:20px;padding:14px;width:100%;max-width:440px}
+.box{background:var(--card);border:3px solid var(--gold);border-radius:20px;padding:14px;width:100%;max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.box button.close{position:sticky;bottom:0;box-shadow:0 -6px 12px var(--card)}
 .box h2{margin:0 0 10px;color:var(--gold);font-size:22px;text-align:center}
 .box button{display:block;width:100%;margin:8px 0;font-size:21px;font-weight:800;padding:14px;border-radius:14px;border:3px solid transparent;background:#5a3f22;color:var(--text);text-align:left}
 .box button small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:3px}
 .box button.on{border-color:var(--gold)}
 .box button.close{background:#666;text-align:center}
+/* ---------- Καρτέλες: Διαστήματα / Ισοκράτης ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:0 0 auto}
+.tabs button{font-size:16px;font-weight:800;padding:5px 4px;border-radius:14px;border:3px solid #6b5a3e;background:#1d130d;color:var(--muted)}
+.tabs button.on{background:linear-gradient(#ffd877,#e8b84a);color:#2b1d14;border-color:#fff2b0}
+.page-iso{display:none}
+body.iso .page-dia{display:none} body.iso .page-iso{display:flex}
+/* ---------- Ισοκράτης ---------- */
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;flex:0 0 auto}
+.modes button{font-size:16px;font-weight:800;padding:5px 2px;border-radius:12px;border:3px solid transparent;color:#111}
+.modes button.on{border-color:#fff;box-shadow:0 0 16px #fff;transform:scale(1.04)}
+.iinfo{background:#1d130d;border:2px solid var(--lilac);border-radius:12px;padding:4px 6px;text-align:center;font-size:16px;min-height:32px;line-height:1.25;flex:0 0 auto}
+.iinfo b{color:var(--gold)}
+.ruler{position:relative;height:46px;background:#000;border-radius:8px;flex:0 0 auto;overflow:hidden}
+.ruler .rn{position:absolute;top:3px;transform:translateX(-50%);font-size:12.5px;font-weight:800;color:#ff5a5a;white-space:nowrap}
+.ruler .rn.lo{color:#ff9a9a}
+.ruler .rn.on{color:#fff;text-shadow:0 0 6px #fff}
+.ruler .rt{position:absolute;bottom:0;width:2px;height:12px;background:#fff;margin-left:-1px}
+.ruler .rt.on{background:#ffe27a;height:20px;box-shadow:0 0 8px #ffe27a}
+.ruler .rm{position:absolute;bottom:13px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#eee}
+.inotes{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,42px);gap:7px;margin:auto 0}
+#pageIso{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.inote{position:relative;border:none;border-radius:12px;background:linear-gradient(#fff3c4,#f2d684);box-shadow:0 3px 0 #9b7120;color:#111;font-weight:800;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;min-height:0;padding:0 22px;overflow:hidden}
+.inote .nm{font-size:clamp(18px,5.2vw,22px);line-height:1;white-space:nowrap}
+.inote .hz{font-size:11px;font-weight:700;line-height:1.15;opacity:.8;text-align:left;white-space:nowrap}
+.inote.lo{background:linear-gradient(#ecdcae,#d6b86a)}
+.inote.dom{background:linear-gradient(#ffb300,#d47e00);outline:3px solid #222;outline-offset:-3px}
+.inote.dom::before{content:"◆";position:absolute;top:50%;left:7px;transform:translateY(-50%);color:#222;font-size:12px}
+.inote.base{background:linear-gradient(#ffb300,#d47e00);outline:3px solid #fff;outline-offset:-3px}
+.inote.base::after{content:"★";position:absolute;top:50%;right:6px;transform:translateY(-50%);color:#7a1010;font-size:15px}
+.inote.on{background:linear-gradient(#ff3b3b,#c80000);box-shadow:0 0 18px #ff5a5a,0 4px 0 #700;color:#fff}
+.inote.on.base::after{color:#fff}
+.irow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;flex:0 0 auto}
+.irow button{font-size:clamp(13px,3.9vw,16px);font-weight:800;padding:7px 2px;border-radius:12px;border:2px solid #6b5a3e;background:#3b2a1e;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.irow button.on{background:#2e7d32;border-color:#9be39f}
+#iTimbre{background:#4a3466;border-color:var(--lilac)}
+#iStop{background:#666}
+.tonw{position:relative;padding-bottom:15px}
+.tonw .kmark{position:absolute;top:2px;width:4px;height:26px;margin-left:-2px;background:#fff;border-radius:2px;box-shadow:0 0 6px #fff;pointer-events:none}
+.tonw .klabel{position:absolute;bottom:0;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:800;color:#fff;white-space:nowrap;pointer-events:none}
+.imetro{display:flex;align-items:center;gap:6px;background:#1d130d;border:2px solid #6b5a3e;border-radius:14px;padding:4px 6px;flex:0 0 auto}
+.imetro .lamp{width:38px;height:38px}
+.imetro button{font-size:17px;font-weight:800;padding:8px 4px;border-radius:12px;border:none;color:#fff;background:#5a3f22;min-width:44px}
+.imetro #mGo2{background:#2f6fd0;flex:1} .imetro #mGo2.run{background:#b23a48}
+.imetro b{color:var(--gold);font-size:17px;min-width:70px;text-align:center}
+#iHelp{flex:0 0 auto;width:44px;background:#4a3466}
+.help p{font-size:16px;line-height:1.4;margin:6px 0;color:var(--text)}
+.help p b{color:var(--gold)}
+.help .src{font-size:14px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app page-dia" id="pageDia">
+  <div class="tabs"><button class="on" data-tab="dia">🎼 Διαστήματα</button><button data-tab="iso">🔔 Ισοκράτης</button></div>
   <div class="top">
     <button id="bScale">Κλίμακα ▾</button>
     <button id="bTimbre">Ήχος</button>
@@ -92,6 +143,45 @@ input[type=range]{width:100%;height:30px;margin:0;accent-color:var(--gold)}
     <div class="mrow"><span style="color:var(--muted);font-size:15px">Μετρονόμος</span><input type="range" id="bpm" min="40" max="180" step="1" value="72"><b id="bpmV"></b></div>
   </div>
 </div>
+
+<!-- ================= ΣΕΛΙΔΑ ΙΣΟΚΡΑΤΗ ================= -->
+<div class="app page-iso" id="pageIso">
+  <div class="tabs"><button data-tab="dia">🎼 Διαστήματα</button><button class="on" data-tab="iso">🔔 Ισοκράτης</button></div>
+  <div class="modes" id="iModes"></div>
+  <div style="display:flex;gap:6px;flex:0 0 auto"><div class="iinfo" id="iInfo" style="flex:1"></div><button class="irow" id="iReset" title="Αρχικές ρυθμίσεις" style="flex:0 0 auto;width:44px;font-size:22px;border-radius:12px;border:2px solid #6b5a3e;background:#3b2a1e;color:#fff">↺</button><button class="irow" id="iHelp" style="font-size:22px;border-radius:12px;border:2px solid var(--lilac);color:#fff">ⓘ</button></div>
+  <div class="ruler" id="iRuler" title="Πάτα για μόρια ή cents"></div>
+  <div class="inotes" id="iNotes"></div>
+  <div class="irow">
+    <button id="iTimbre">«μμμ»</button>
+    <button id="iChoir">Χορωδία</button>
+    <button id="iDouble">Διπλό ίσο</button>
+  </div>
+  <div class="irow" style="grid-template-columns:1.3fr 1fr .8fr">
+    <button id="iLow">Οκτάβα κάτω</button>
+    <button id="iBass">Μπάσος</button>
+    <button id="iStop">■ Σιωπή</button>
+  </div>
+  <div class="sl"><span>Τονικότητα</span><div class="tonw"><input type="range" id="iTon" min="98" max="196" step="0.5" value="130.37" autocomplete="off"><i class="kmark" id="iMark"></i><em class="klabel" id="iMarkL">▲ Κανονική</em></div><b id="iTonV"></b></div>
+  <div class="sl"><span>Ένταση</span><input type="range" id="iVol" min="0" max="1" step="0.05" value="0.6"><b id="iVolV"></b></div>
+  <div class="imetro"><div class="lamp" id="lamp2"></div><button id="mGo2">▶ Μετρονόμος</button><button id="bpmDn">−</button><b id="bpmV2"></b><button id="bpmUp">+</button></div>
+</div>
+
+<div class="sheet" id="helpSheet"><div class="box help">
+  <h2>Ο καλός ισοκράτης</h2>
+  <p><b>★ Βάση του ήχου.</b> Διάλεξε ήχο· ο φθόγγος με το αστέρι είναι η βάση του. Πάτα τον και το ίσο κρατά όσο θέλεις. Πάτα τον ξανά για να σταματήσει.</p>
+  <p><b>◆ Δεσπόζοντες φθόγγοι.</b> Με πιο έντονο χρώμα και ◆ φαίνονται οι φθόγγοι που κυριαρχούν στον ήχο· εκεί πηγαίνει συνήθως και το ίσο όταν αλλάζει. Τους πήρα από το σχολικό βιβλίο «Βυζαντινή Μουσική» Γυμνασίου (σύντομο στιχηραρικό μέλος).</p>
+  <p><b>Αλλαγή ίσου.</b> Όταν η μελωδία πάει σε άλλη βάση (τα μικρά κόκκινα γράμματα πάνω από τα σημάδια), πάτα τον νέο φθόγγο. Η φωνή γλιστρά ομαλά, χωρίς κόψιμο, όπως ο ζωντανός ισοκράτης. Η αλλαγή γίνεται στην αρχή της φράσης.</p>
+  <p><b>Ένταση.</b> Το ίσο στηρίζει τον ψάλτη, δεν τον σκεπάζει· κράτησέ το πιο σιγανό από τη φωνή σου.</p>
+  <p><b>Διπλό ίσο.</b> Δύο φθόγγοι μαζί, όταν η μελωδία περνά σε άλλον ήχο που έχει κοινούς φθόγγους.</p>
+  <p><b>Οκτάβα κάτω / Μπάσος.</b> Για βαθύ ίσο, ή για να προστεθεί μια βαθιά φωνή κάτω από το ίσο.</p>
+  <p><b>↺ Αρχικές ρυθμίσεις.</b> Το κουμπί ↺ (δίπλα στο ⓘ) τα επαναφέρει όλα: Α΄ ήχος, «μμμ», χορωδία, Κανονική τονικότητα, ένταση 60%. Οι διακόπτες (Χορωδία, Διπλό ίσο, Οκτάβα κάτω, Μπάσος) ανάβουν πράσινοι με ✓ και σβήνουν με δεύτερο πάτημα.</p>
+  <p><b>Χάρακας.</b> Δείχνει τα διαστήματα σε μόρια (στα 72)· πάτα τον για να τα δεις σε cents.</p>
+  <p><b>Τονικότητα.</b> Η «Κανονική» είναι η δική σου φωνή (Νη 130). Αν αλλάξει ενώ ακούγεται το ίσο, ανεβοκατεβαίνει ομαλά.</p>
+  <p class="src">Η οθόνη μένει αναμμένη όσο ακούγεται το ίσο ή ο μετρονόμος. Πηγή για το ισοκράτημα: Λυκούργος Αγγελόπουλος, «Η τεχνική του ισοκρατήματος στη νεότερη μουσική πράξη» (Πεμπτουσία).</p>
+  <button class="close" id="helpClose">Κλείσιμο</button>
+</div></div>
+
+<div class="sheet" id="timbreSheet"><div class="box"><h2>Χροιά του ίσου</h2><div id="timbres"></div><button class="close" id="timbreClose">Κλείσιμο</button></div></div>
 
 <div class="sheet" id="sheet"><div class="box"><h2>Διάλεξε κλίμακα</h2><div id="scales"></div><button class="close" id="bClose">Κλείσιμο</button></div></div>
 
@@ -166,7 +256,8 @@ function audio(){
     waves.organ=makeWave([1,0.55,0.35,0.22,0.14,0.08,0.05,0.03,0.02]);
     master=ctx.createGain(); master.gain.value=+$('vol').value;
     const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=4; comp.attack.value=0.02; comp.release.value=0.3;
-    const sum=ctx.createGain();
+    try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}  // iPhone: να ακούγεται και με τον διακόπτη σίγασης
+    const sum=ctx.createGain(); SUM=sum;
     // Φωνή «α»: φίλτρα φωνηέντων (formants)
     voiceIn=ctx.createGain();
     bp(730,4,2.2,voiceIn,sum); bp(1090,6,1.4,voiceIn,sum); bp(2440,9,0.6,voiceIn,sum);
@@ -321,7 +412,8 @@ const bpm=()=>+$('bpm').value;
 function loadMet(){ try{ const o=JSON.parse(localStorage.getItem('dia-metro')||'{}'); if(o.bpm) $('bpm').value=o.bpm; MET.snd=!!o.snd; MET.bar=o.bar||1; }catch(e){} }
 function saveMet(){ try{ localStorage.setItem('dia-metro',JSON.stringify({bpm:bpm(),snd:MET.snd,bar:MET.bar})); }catch(e){} }
 function showMet(){ $('bpmV').textContent=bpm()+' /λεπτό'; $('mSnd').textContent=innerWidth<345?(MET.snd?'🔊':'🔇'):(MET.snd?'🔊 Με ήχο':'🔇 Σιωπηλό');
-  $('mBar').textContent=MET.bar===1?'1 χρ.':MET.bar+' χρ.'; $('mGo').textContent=MET.on?'■ Σταμάτα':'▶ Ξεκίνα'; $('mGo').classList.toggle('run',MET.on); }
+  $('mBar').textContent=MET.bar===1?'1 χρ.':MET.bar+' χρ.'; $('mGo').textContent=MET.on?'■ Σταμάτα':'▶ Ξεκίνα'; $('mGo').classList.toggle('run',MET.on);
+  $('bpmV2').textContent=bpm(); $('mGo2').textContent=MET.on?'■ Σταμάτα':'▶ Μετρονόμος'; $('mGo2').classList.toggle('run',MET.on); if(window.WL) WL.update(); }
 function click(t,first){
   const o=ctx.createOscillator(), g=ctx.createGain();
   o.type='sine'; o.frequency.value=first?1760:1175;
@@ -340,27 +432,260 @@ function metTick(){
   MET.timer=setTimeout(metTick,25);
 }
 function metDraw(){
-  if(!MET.on){ $('lamp').className='lamp'; return; }
+  if(!MET.on){ $('lamp').className='lamp'; $('lamp2').className='lamp'; return; }
   const now=ctx.currentTime; let lit=null;
   while(MET.beats.length&&MET.beats[0].t+0.12<now) MET.beats.shift();
   for(const b of MET.beats) if(b.t<=now&&now<b.t+0.12){ lit=b; break; }
-  $('lamp').className='lamp'+(lit?' on'+(lit.first?' first':''):'');
+  $('lamp').className=$('lamp2').className='lamp'+(lit?' on'+(lit.first?' first':''):'');
   MET.raf=requestAnimationFrame(metDraw);
 }
 function metStart(){ audio(); MET.on=true; MET.n=0; MET.beats=[]; MET.next=ctx.currentTime+0.08; metTick(); cancelAnimationFrame(MET.raf); MET.raf=requestAnimationFrame(metDraw); showMet(); }
-function metStop(){ MET.on=false; clearTimeout(MET.timer); cancelAnimationFrame(MET.raf); MET.beats=[]; $('lamp').className='lamp'; showMet(); }
+function metStop(){ MET.on=false; clearTimeout(MET.timer); cancelAnimationFrame(MET.raf); MET.beats=[]; $('lamp').className=$('lamp2').className='lamp'; showMet(); }
 $('mGo').onclick=()=>{ MET.on?metStop():metStart(); };
 $('mSnd').onclick=()=>{ MET.snd=!MET.snd; saveMet(); showMet(); };
 $('mBar').onclick=()=>{ MET.bar=MET.bar===1?2:MET.bar===2?3:MET.bar===3?4:1; MET.n=0; saveMet(); showMet(); };
 $('bpm').oninput=()=>{ showMet(); };
 $('bpm').onchange=saveMet;
+$('mGo2').onclick=()=>{ MET.on?metStop():metStart(); };
+const bpmStep=d=>{ $('bpm').value=Math.max(40,Math.min(180,bpm()+d)); showMet(); saveMet(); };
+$('bpmDn').onclick=()=>bpmStep(-1); $('bpmUp').onclick=()=>bpmStep(1);
 loadMet(); showMet();
 $('oct').value=-1; // πάντα ανοίγει στην κανονική (Νη 130), ακόμα κι αν ο φυλλομετρητής θυμάται παλιά θέση
 showSliders(); render(); $('info').innerHTML=scaleInfo();
+/* ================= ΙΣΟΚΡΑΤΗΣ (21-12-2026) =================
+   Το ίσο κρατά όσο θέλεις· όταν πατάς άλλον φθόγγο γλιστρά ομαλά σε αυτόν (όπως ο ζωντανός ισοκράτης).
+   Οι συχνότητες βγαίνουν από τις ίδιες κλίμακες της εφαρμογής (διατονική = οι δικές σου συχνότητες).
+   Η «μεσαία» οκτάβα εδώ είναι η δική σου φωνή: Νη 130 (Κανονική). */
+var SUM=null;
+const bare=n=>String(n).replace(/[΄'’ ♭#]/g,'');
+// Για κάθε γένος: όνομα φθόγγου → συχνότητα στην οκτάβα Νη 260.74 … Νη΄ 521.48
+const GEN=SCALES.map(s=>{ const m={}, d={};
+  s.names.forEach((n,k)=>{ const b=bare(n); let h=s.hz[k]; while(h>=NH*1.999) h/=2; while(h<NH*0.97) h*=2;
+    if(!(b in m)){ m[b]=h; d[b]=n.replace(/΄/g,''); } });
+  return {hz:m,disp:d}; });
+// Οι φθόγγοι της σελίδας: από Κε (κάτω) έως Βου΄ (πάνω)
+const GRID=[['Κε',-1],['Ζω',-1],['Νη',0],['Πα',0],['Βου',0],['Γα',0],['Δι',0],['Κε',0],['Ζω',0],['Νη',1],['Πα',1],['Βου',1]];
+// Κάθε ήχος έχει το δικό του χρώμα
+// Βάση και δεσπόζοντες φθόγγοι κάθε ήχου (σύντομο στιχηραρικό μέλος) κατά το σχολικό βιβλίο
+// «Βυζαντινή Μουσική» Γυμνασίου (Διόφαντος)· στον Α΄ προστέθηκε ο Δι του ειρμολογικού
+const MODES=[
+  {n:'Α΄',g:0,b:'Πα',d:['Πα','Γα','Δι'],c:'#ff8a80'},{n:'Β΄',g:1,b:'Δι',d:['Βου','Δι'],c:'#ffb74d'},
+  {n:'Γ΄',g:3,b:'Γα',d:['Πα','Γα','Κε'],c:'#fff176'},{n:'Δ΄',g:0,b:'Πα',d:['Πα','Βου','Δι'],c:'#aed581'},
+  {n:'Πλ.Α΄',g:0,b:'Πα',d:['Πα','Δι','Κε'],c:'#4dd0e1'},{n:'Πλ.Β΄',g:2,b:'Πα',d:['Πα','Δι','Κε'],c:'#90caf9'},
+  {n:'Βαρύς',g:3,b:'Γα',d:['Γα','Δι','Ζω'],c:'#ce93d8'},{n:'Πλ.Δ΄',g:0,b:'Νη',d:['Νη','Βου','Δι'],c:'#f8bbd0'}];
+const light=(c,k)=>'#'+[1,3,5].map(j=>Math.round(parseInt(c.substr(j,2),16)*(1-k)+255*k).toString(16).padStart(2,'0')).join('');
+const ITIMB=[
+  {k:'mmm',n:'«μμμ» κλειστό στόμα',s:'«μμμ»'},{k:'a',n:'«α» ανοιχτό',s:'«α»'},{k:'o',n:'«ο»',s:'«ο»'},{k:'ou',n:'«ου»',s:'«ου»'},
+  {k:'ch',n:'🎙 Χρίστος (η φωνή σου)',s:'🎙 Χρίστος'},{k:'org',n:'🎹 Όργανο',s:'🎹 Όργανο'}].filter(t=>t.k!=='ch'||HAS_CH);
+// Φίλτρα φωνηέντων (ανδρική φωνή): [συχνότητα, dB, Q]
+const VOW={
+  mmm:{lp:950, pk:[[250,8,2.5],[1200,-12,2.5],[2300,-8,2]], g:0.62},
+  a:  {lp:4200,pk:[[680,11,4],[1100,9,5],[2450,6,6]], g:0.45},
+  o:  {lp:3300,pk:[[460,11,4],[820,9,5],[2550,3,6]], g:0.42},
+  ou: {lp:2300,pk:[[310,11,4],[720,7,5],[2350,1,6]], g:0.42},
+  org:{lp:3200,pk:[], g:0.6}};
+const ISO={mode:0,timb:'mmm',choir:true,dbl:false,low:false,bass:false,ton:NH/2,vol:0.6,unit:'m',notes:[]};
+let isoBus=null, chBus=null; const chains={};
+function loadIso(){ try{ const o=JSON.parse(localStorage.getItem('iso-set')||'{}');
+  ['mode','timb','choir','dbl','low','bass','vol','unit'].forEach(k=>{ if(o[k]!=null) ISO[k]=o[k]; });
+  if(!ITIMB.some(t=>t.k===ISO.timb)) ISO.timb='mmm'; if(!(ISO.mode>=0&&ISO.mode<8)) ISO.mode=0; }catch(e){} }
+function saveIso(){ try{ const o={}; ['mode','timb','choir','dbl','low','bass','vol','unit'].forEach(k=>o[k]=ISO[k]); localStorage.setItem('iso-set',JSON.stringify(o)); }catch(e){} }
+const gOf=()=>MODES[ISO.mode].g;
+const freqOf=i=>GEN[gOf()].hz[GRID[i][0]]*Math.pow(2,GRID[i][1])*(ISO.ton/NH)*(ISO.low?0.5:1);
+const dispOf=i=>{ const d=GEN[gOf()].disp[GRID[i][0]]; return GRID[i][1]>0?d.replace(/^(\S+)/,'$1΄'):d; };
+const baseIdx=()=>GRID.findIndex(x=>x[0]===MODES[ISO.mode].b&&x[1]===0);
+
+function isoAudio(){
+  audio();
+  if(!isoBus){
+    isoBus=ctx.createGain(); isoBus.gain.value=ISO.vol; isoBus.connect(SUM);
+    const amps=[]; for(let n=1;n<=60;n++) amps.push(Math.pow(n,-1.15)); waves.iso=makeWave(amps);
+    chBus=ctx.createGain(); chBus.gain.value=1.7; chBus.connect(isoBus);
+  }
+}
+function chainFor(k){
+  if(chains[k]) return chains[k];
+  const sp=VOW[k], inp=ctx.createGain(); inp.gain.value=sp.g; let node=inp;
+  sp.pk.forEach(([fr,db,q])=>{ const f=ctx.createBiquadFilter(); f.type='peaking'; f.frequency.value=fr; f.gain.value=db; f.Q.value=q; node.connect(f); node=f; });
+  const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=sp.lp; lp.Q.value=0.5; node.connect(lp);
+  const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=45; lp.connect(hp); hp.connect(isoBus);
+  return chains[k]=inp;
+}
+// Μικρή ζωντάνια: ελάχιστο κυμάτισμα και αργή «αναπνοή» του τόνου, ώστε να μην ακούγεται μηχανικό
+function life(param,t,rate,cents,delay){ const l=ctx.createOscillator(), lg=ctx.createGain(); l.frequency.value=rate; lg.gain.setValueAtTime(0,t); lg.gain.linearRampToValueAtTime(cents,t+delay); l.connect(lg); lg.connect(param); l.start(t); return l; }
+// Συνθετική φωνή ίσου (φωνήεν ή όργανο)
+function synthVoice(f){
+  const t=ctx.currentTime+0.03, k=ISO.timb, g=ctx.createGain(), dst=chainFor(k);
+  const layers=ISO.choir?[[-7,0.30],[0,0.42],[6,0.30]]:[[0,0.62]];
+  if(ISO.bass) layers.push([0,ISO.choir?0.30:0.38,0.5]);
+  const oscs=[], extra=[];
+  layers.forEach(([c,a,mul],j)=>{ mul=mul||1;
+    const o=ctx.createOscillator(), og=ctx.createGain();
+    o.setPeriodicWave(k==='org'?waves.organ:waves.iso); o.frequency.value=f*mul; o.detune.value=c; og.gain.value=a;
+    if(k!=='org'){ extra.push(life(o.detune,t,4.6+Math.random()*0.8,3,1.8), life(o.detune,t,0.08+Math.random()*0.17,4,0.5)); }
+    o.connect(og); og.connect(g); o.start(t); oscs.push({o,mul}); });
+  const target=0.55;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(target,t+0.45);
+  if(k!=='org'){ const sh=ctx.createOscillator(), shg=ctx.createGain(); sh.frequency.value=0.21; shg.gain.value=target*0.05; sh.connect(shg); shg.connect(g.gain); sh.start(t); extra.push(sh); }
+  g.connect(dst);
+  return {
+    glide(nf){ const now=ctx.currentTime; oscs.forEach(x=>{ x.o.frequency.cancelScheduledValues(now); x.o.frequency.setTargetAtTime(nf*x.mul,now,0.07); }); },
+    stop(){ const now=ctx.currentTime; g.gain.cancelScheduledValues(now); g.gain.setValueAtTime(g.gain.value,now); g.gain.setTargetAtTime(0,now,0.12);
+      [...oscs.map(x=>x.o),...extra].forEach(o=>{ try{ o.stop(now+1); }catch(e){} }); setTimeout(()=>{ try{ g.disconnect(); }catch(e){} },1300); }
+  };
+}
+// Η φωνή του Χρίστου: τα δείγματα των φθόγγων με το φωνήεν κρατημένο
+function chPick(name,f){ const k=KEY[bare(name)]||'Ni'; let best=null,bd=1e9; for(const s of CH) if(s.n===k){ const d=Math.abs(Math.log(f/s.hz)); if(d<bd){bd=d;best=s;} } return best; }
+function chVoice(f,name){
+  let parts=[];
+  function start(f,name,fromVowel){
+    const t=ctx.currentTime+0.03, g=ctx.createGain(), list=[];
+    const lay=ISO.choir?[[-5,0.5],[5,0.5]]:[[0,0.8]]; if(ISO.bass) lay.push([0,0.45,0.5]);
+    lay.forEach(([c,a,mul])=>{ mul=mul||1; const s=chPick(name,f*mul), src=ctx.createBufferSource(), sg=ctx.createGain();
+      src.buffer=s.buf; src.loop=true; src.loopStart=s.ls; src.loopEnd=s.le; src.playbackRate.value=f*mul/s.hz*Math.pow(2,c/1200);
+      sg.gain.value=a; src.connect(sg); sg.connect(g); src.start(t,fromVowel?s.ls:0); list.push({src,s,mul,c}); });
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.6,t+(fromVowel?0.25:0.02)); g.connect(chBus);
+    return {g,list,name};
+  }
+  function fade(p){ const now=ctx.currentTime; p.g.gain.cancelScheduledValues(now); p.g.gain.setValueAtTime(p.g.gain.value,now); p.g.gain.setTargetAtTime(0,now,0.09); p.list.forEach(x=>{ try{ x.src.stop(now+0.8); }catch(e){} }); }
+  parts=[start(f,name,false)];
+  return {
+    glide(nf,i){ const nm=GRID[i][0], p=parts[parts.length-1];
+      if(bare(p.name)===nm){ const now=ctx.currentTime; p.list.forEach(x=>x.src.playbackRate.setTargetAtTime(nf*x.mul/x.s.hz*Math.pow(2,x.c/1200),now,0.06)); }
+      else { fade(p); parts.push(start(nf,nm,true)); if(parts.length>3) parts.shift(); } },
+    stop(){ parts.forEach(fade); }
+  };
+}
+function makeVoice(i){ const f=freqOf(i); return (ISO.timb==='ch'&&CH)?chVoice(f,GRID[i][0]):synthVoice(f); }
+
+/* ---------- Πατήματα ---------- */
+function tapNote(i){
+  isoAudio();
+  const k=ISO.notes.findIndex(n=>n.i===i);
+  if(k>=0){ ISO.notes[k].v.stop(); ISO.notes.splice(k,1); }                 // ο ίδιος φθόγγος ξανά → σταματά
+  else if(!ISO.dbl&&ISO.notes.length){                                       // άλλος φθόγγος → ομαλό γλίστρημα
+    ISO.notes.slice(1).forEach(n=>n.v.stop()); ISO.notes=[ISO.notes[0]];
+    ISO.notes[0].i=i; ISO.notes[0].v.glide(freqOf(i),i);
+  } else {                                                                   // νέο ίσο (ή δεύτερο, στο διπλό ίσο)
+    if(ISO.notes.length>=2){ ISO.notes.shift().v.stop(); }
+    ISO.notes.push({i,v:makeVoice(i)});
+  }
+  isoShow();
+}
+function isoRetune(){ if(!ctx) return; ISO.notes.forEach(n=>n.v.glide(freqOf(n.i),n.i)); }
+function isoRebuild(){ if(!ctx||!ISO.notes.length) return; ISO.notes.forEach(n=>{ n.v.stop(); n.v=makeVoice(n.i); }); }
+function isoStop(){ ISO.notes.forEach(n=>n.v.stop()); ISO.notes=[]; isoShow(); }
+
+/* ---------- Οθόνη ---------- */
+function renderIso(){
+  const M=$('iModes'); M.innerHTML='';
+  MODES.forEach((m,j)=>{ const b=document.createElement('button'); b.textContent=m.n; b.dataset.j=j; b.style.background=m.c;
+    b.onclick=()=>{ ISO.mode=j; saveIso();
+      if(ISO.notes.length===1){ ISO.notes[0].i=baseIdx(); }                  // το ίσο πηγαίνει στη βάση του νέου ήχου
+      isoRetune(); isoShow(); };
+    M.appendChild(b); });
+  const N=$('iNotes'); N.innerHTML='';
+  GRID.forEach((x,i)=>{ const b=document.createElement('button'); b.className='inote'+(x[1]<0?' lo':''); b.dataset.i=i;
+    b.innerHTML=`<span class="nm"></span><span class="hz"></span>`;
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); tapNote(i); });   // αμέσως στο άγγιγμα, χωρίς καθυστέρηση
+    N.appendChild(b); });
+  $('iRuler').onclick=()=>{ ISO.unit=ISO.unit==='m'?'c':'m'; saveIso(); isoShow(); };
+}
+function fmt(x){ return x.toFixed(1).replace(/\.0$/,''); }
+function isoShow(){
+  const m=MODES[ISO.mode], g=gOf(), bi=baseIdx(), on=ISO.notes.map(n=>n.i);
+  document.querySelectorAll('#iModes button').forEach(b=>b.classList.toggle('on',+b.dataset.j===ISO.mode));
+  document.body.style.setProperty('--mc',m.c); document.body.style.setProperty('--mcl',light(m.c,0.5)); $('iInfo').style.borderColor=m.c;
+  document.querySelectorAll('.inote').forEach(b=>{ const i=+b.dataset.i;
+    b.querySelector('.nm').textContent=dispOf(i); b.querySelector('.hz').innerHTML=(GRID[i][1]<0?'κάτω<br>':'')+freqOf(i).toFixed(1)+' Hz';
+    b.classList.toggle('base',i===bi); b.classList.toggle('dom',GRID[i][1]===0&&m.d.includes(GRID[i][0])); b.classList.toggle('on',on.includes(i)); });
+  // Χάρακας διαστημάτων, όπως στον Ισοκράτη του Μελωδού: μόρια (στα 72) ή cents
+  const R=$('iRuler'), f0=freqOf(0), span=Math.log(freqOf(GRID.length-1)/f0), X=i=>3.5+93*Math.log(freqOf(i)/f0)/span;
+  let h=''; GRID.forEach((x,i)=>{ const c=on.includes(i)?' on':'';
+    h+=`<span class="rn${x[1]<0?' lo':''}${c}" style="left:${X(i)}%">${bare(dispOf(i))}</span><i class="rt${c}" style="left:${X(i)}%"></i>`;
+    if(i){ const r=Math.log2(freqOf(i)/freqOf(i-1)); h+=`<span class="rm" style="left:${(X(i)+X(i-1))/2}%">${ISO.unit==='m'?fmt(72*r):Math.round(1200*r)}</span>`; } });
+  R.innerHTML=h;
+  const tname=SCALES[g].name;
+  $('iInfo').innerHTML=on.length?`Ίσο: <b>${on.map(dispOf).join(' + ')}</b> · ${on.map(i=>freqOf(i).toFixed(1)).join(' + ')} Hz · ${m.n}`
+    :`<b>${m.n}</b> · ${tname} · ◆ ${m.d.join(', ')}`;
+  $('iTimbre').textContent=(ITIMB.find(t=>t.k===ISO.timb)||ITIMB[0]).s+' ▾';
+  // Οι διακόπτες: πρασινίζουν και γράφουν ✓ όταν είναι αναμμένοι· ξαναπατημένοι σβήνουν
+  [['iChoir','Χορωδία',ISO.choir],['iDouble','Διπλό ίσο',ISO.dbl],['iLow','Οκτάβα κάτω',ISO.low],['iBass','Μπάσος',ISO.bass]].forEach(([id,t,v])=>{ $(id).textContent=(v?'✓ ':'')+t; });
+  $('iChoir').classList.toggle('on',ISO.choir); $('iDouble').classList.toggle('on',ISO.dbl);
+  $('iLow').classList.toggle('on',ISO.low); $('iBass').classList.toggle('on',ISO.bass);
+  $('iTonV').textContent=`Νη ${ISO.ton.toFixed(0)} Hz`; $('iVolV').textContent=Math.round(ISO.vol*100)+'%';
+  if(window.WL) WL.update();
+}
+function markKanoniki(){ const el=$('iTon'), p=(NH/2-el.min)/(el.max-el.min), off=(0.5-p)*26;
+  $('iMark').style.left=$('iMarkL').style.left=`calc(${(p*100).toFixed(2)}% + ${off.toFixed(1)}px)`; }
+function renderTimbres(){ const S=$('timbres'); S.innerHTML='';
+  ITIMB.forEach(t=>{ const b=document.createElement('button'); b.className=t.k===ISO.timb?'on':''; b.textContent=t.n;
+    b.onclick=()=>{ ISO.timb=t.k; saveIso(); $('timbreSheet').classList.remove('open'); isoRebuild(); isoShow(); }; S.appendChild(b); }); }
+$('iTimbre').onclick=()=>{ renderTimbres(); $('timbreSheet').classList.add('open'); };
+$('timbreClose').onclick=()=>$('timbreSheet').classList.remove('open');
+$('timbreSheet').onclick=e=>{ if(e.target.id==='timbreSheet') $('timbreSheet').classList.remove('open'); };
+$('iHelp').onclick=()=>$('helpSheet').classList.add('open');
+// ↺ Αρχικές ρυθμίσεις: Α΄ ήχος, «μμμ», χορωδία, Κανονική τονικότητα, ένταση 60%
+$('iReset').onclick=()=>{ const play=ISO.notes.length>0;
+  const tch=ISO.timb!=='mmm'||ISO.choir!==true||ISO.bass!==false;
+  Object.assign(ISO,{mode:0,timb:'mmm',choir:true,dbl:false,low:false,bass:false,ton:NH/2,vol:0.6,unit:'m'});
+  if(ISO.notes.length>1){ ISO.notes.slice(1).forEach(n=>n.v.stop()); ISO.notes=[ISO.notes[0]]; }
+  if(ISO.notes.length) ISO.notes[0].i=baseIdx();
+  $('iTon').value=ISO.ton; $('iVol').value=ISO.vol; if(isoBus) isoBus.gain.setTargetAtTime(ISO.vol,ctx.currentTime,0.05);
+  saveIso(); if(tch) isoRebuild(); else isoRetune(); isoShow();
+  $('iInfo').innerHTML='↺ <b>Αρχικές ρυθμίσεις</b>'; setTimeout(isoShow,1800); };
+$('helpClose').onclick=()=>$('helpSheet').classList.remove('open');
+$('helpSheet').onclick=e=>{ if(e.target.id==='helpSheet') $('helpSheet').classList.remove('open'); };
+$('iChoir').onclick=()=>{ ISO.choir=!ISO.choir; saveIso(); isoRebuild(); isoShow(); };
+$('iBass').onclick=()=>{ ISO.bass=!ISO.bass; saveIso(); isoRebuild(); isoShow(); };
+$('iDouble').onclick=()=>{ ISO.dbl=!ISO.dbl; saveIso(); if(!ISO.dbl&&ISO.notes.length>1){ ISO.notes.slice(1).forEach(n=>n.v.stop()); ISO.notes=[ISO.notes[0]]; } isoShow(); };
+$('iLow').onclick=()=>{ ISO.low=!ISO.low; saveIso(); isoRetune(); isoShow(); };
+$('iStop').onclick=isoStop;
+$('iTon').oninput=()=>{ let v=+$('iTon').value; if(Math.abs(v-NH/2)<1.6){ v=NH/2; } ISO.ton=v; isoRetune(); isoShow(); };   // «κολλά» ακριβώς στην Κανονική
+$('iTon').onchange=()=>{ $('iTon').value=ISO.ton; };
+$('iVol').oninput=()=>{ ISO.vol=+$('iVol').value; if(isoBus) isoBus.gain.setTargetAtTime(ISO.vol,ctx.currentTime,0.05); isoShow(); };
+$('iVol').onchange=saveIso;
+
+/* ---------- Η οθόνη μένει αναμμένη όσο ακούγεται το ίσο ή ο μετρονόμος ---------- */
+window.WL={s:null,busy:false,async update(){ if(this.busy) return; const want=ISO.notes.length>0||MET.on; this.busy=true;
+  try{ if(want&&!this.s&&navigator.wakeLock){ this.s=await navigator.wakeLock.request('screen'); this.s.addEventListener('release',()=>{ this.s=null; }); }
+       else if(!want&&this.s){ await this.s.release(); this.s=null; } }catch(e){}
+  this.busy=false; }};
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') WL.update(); });
+
+/* ---------- Καρτέλες ---------- */
+function setTab(t){ document.body.classList.toggle('iso',t==='iso');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  if(t==='iso') stopAll();   // σταματούν τα διαστήματα· το ίσο συνεχίζει όπου κι αν πας
+  try{ localStorage.setItem('dia-tab',t); }catch(e){}
+  const f=$('ypografi-csm'), a=$(t==='iso'?'pageIso':'pageDia'); if(f&&a) a.appendChild(f); }
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+loadIso(); $('iVol').value=ISO.vol; $('iTon').value=ISO.ton; markKanoniki(); renderIso(); isoShow();
+try{ setTab(localStorage.getItem('dia-tab')||'dia'); }catch(e){ setTab('dia'); }
 </script>
 <!-- υπογραφή · 12-12-2026 -->
 <style>#ypografi-csm{margin:0!important;padding:2px 0 0!important;font-size:11px!important;flex:0 0 auto!important}#ypografi-csm a{padding:0 4px!important;font-size:12px!important}</style>
-<script>(function(){function m(){var f=document.getElementById("ypografi-csm"),a=document.querySelector(".app");if(f&&a&&f.parentNode!==a)a.appendChild(f)}document.addEventListener("DOMContentLoaded",m);window.addEventListener("load",m)})();</script>
+<script>(function(){function m(){var f=document.getElementById("ypografi-csm"),a=document.querySelector(document.body.classList.contains("iso")?"#pageIso":"#pageDia");if(f&&a&&f.parentNode!==a)a.appendChild(f)}document.addEventListener("DOMContentLoaded",m);window.addEventListener("load",m)})();</script>
 <script src="https://cdn.jsdelivr.net/gh/Christos1354/ypografi@main/ypografi.js" defer></script>
+<script>
+/* (20-12-2026) ΚΩΔΙΚΟΣ ΕΙΣΟΔΟΥ, όπως στον Οκτώηχο: την πρώτη φορά σε κάθε συσκευή ζητά τον κωδικό 1354. Μετά ανοίγει κανονικά. */
+(function(){
+  var H=function(t){var h=2166136261;t="iso:"+t;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36);};
+  var want=H("1354"),ok; try{ ok=localStorage.getItem("iso-pin-ok"); }catch(e){ return; }
+  if(ok===want) return;
+  var d=document.createElement("div"); d.id="pinGate";
+  d.style.cssText="position:fixed;inset:0;z-index:100000;background:#2b1d14;color:#fff7e8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;font-family:-apple-system,Arial,sans-serif;text-align:center";
+  d.innerHTML='<div style="font-size:64px">🔒</div><div style="font-size:30px;font-weight:800;color:#e8b84a">Διαστήματα Κλιμάκων</div><div style="font-size:22px">Γράψε τον κωδικό για να ανοίξει</div>'+
+    '<input id="pinIn" type="password" inputmode="numeric" autocomplete="off" style="font-size:40px;width:220px;text-align:center;padding:12px;border-radius:16px;border:3px solid #e8b84a;letter-spacing:8px">'+
+    '<button id="pinGo" type="button" style="font-size:26px;font-weight:800;padding:14px 40px;border-radius:16px;border:3px solid #e8b84a;background:#e8b84a;color:#2b1d14">Άνοιγμα</button><div id="pinMsg" style="font-size:21px;color:#ff9a8a;min-height:26px"></div>';
+  document.body.appendChild(d);
+  var go=function(){ var v=(document.getElementById("pinIn").value||"").trim();
+    if(H(v)===want){ try{ localStorage.setItem("iso-pin-ok",want); }catch(e){} d.remove(); }
+    else{ document.getElementById("pinMsg").textContent="Λάθος κωδικός. Δοκίμασε ξανά."; document.getElementById("pinIn").value=""; } };
+  document.getElementById("pinGo").onclick=go;
+  document.getElementById("pinIn").onkeydown=function(e){ if(e.key==="Enter") go(); };
+  setTimeout(function(){ try{ document.getElementById("pinIn").focus(); }catch(e){} },300);
+})();
+</script>
 </body>
 </html>
